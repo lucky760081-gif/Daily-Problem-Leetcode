@@ -5,10 +5,11 @@ class Solution(object):
         :type target: int
         :rtype: List[int]
         """
-        
-        for i in range(len(nums)):
-            sum1 = 0
-            for j in range(i+1,len(nums)):
-                tar = nums[i] + nums[j]
-                if tar == target:
-                    return [i,j]
+        mpp = {}
+        n = len(nums)
+
+        for i in range(n):
+            need = target - nums[i]
+            if need in mpp:
+                return [mpp[need], i]
+            mpp[nums[i]] = i    
